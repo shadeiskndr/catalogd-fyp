@@ -33,8 +33,8 @@ export function buildGameDocument(fields: GameDocumentFields): string {
   const parts: Array<string | null> = [
     fields.name.trim(),
     year === null ? null : `Released ${year}`,
-    line("Genres", fields.genres),
-    line("Platforms", fields.platforms),
+    line("Genres", fields.genres.toSorted()),
+    line("Platforms", fields.platforms.toSorted()),
     line("Tags", fields.tags, MAX_TAGS),
     line("Developer", fields.developers),
     line("Publisher", fields.publishers),
